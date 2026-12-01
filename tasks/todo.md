@@ -7,6 +7,6 @@
 - [x] Write `profile/README.md`
 - [x] Render preview locally, inspect light and dark
 - [x] Owner OK to execute end to end (2026-12-01, "fai pure execution")
-- [ ] Create public repo `sunprime-holdings/.github`, push
-- [ ] Update org settings (description, blog, location); avatar via UI
-- [ ] Verify live page in light and dark
+- [x] Create public repo `sunprime-holdings/.github`, push
+- [x] Update org settings (description, location; blog already set). Avatar already the official logo — unchanged
+- [x] Verify live page (light, 2026-12-01). Dark verified on local preview
