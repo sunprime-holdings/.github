@@ -512,16 +512,6 @@ def project(key: str, t: dict) -> str:
                "; ".join(f"{v} {c}" for v, c in metrics) + ".", "", "".join(b))
 
 
-# --------------------------------------------------------------------------- avatar
-def avatar() -> str:
-    s = 512
-    sc = 11
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s} {s}" width="{s}" height="{s}">'
-            f'<rect width="{s}" height="{s}" fill="{NAVY}"/>'
-            f'<g transform="translate({s / 2 - 15 * sc},{s / 2 - 16 * sc}) scale({sc})" fill="#FFFFFF">'
-            + "".join(f'<path d="{d}"/>' for d in MARK) + "</g></svg>\n")
-
-
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     files = {"hero.svg": hero()}
@@ -535,7 +525,6 @@ def main() -> None:
             files[f"project-{key}-{name}.svg"] = project(key, t)
     for fn, content in files.items():
         (OUT / fn).write_text(content, encoding="utf-8")
-    (ROOT / "tools" / "avatar.svg").write_text(avatar(), encoding="utf-8")
     total = sum(len(c.encode()) for c in files.values())
     print(f"wrote {len(files)} panels, {total / 1024:.0f} KiB")
 
